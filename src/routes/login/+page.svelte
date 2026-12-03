@@ -80,15 +80,16 @@
 
 			{#if modo === "login"}
 				<form method="POST" action="?/login" use:enhance={aoEnviar}>
-					<label for="usuario">Usuário</label>
-					<input
-						id="usuario"
-						name="usuario"
-						autocomplete="username"
-						value={form?.usuario ?? ""}
-						required
-						placeholder="Seu usuário"
-					/>
+					<label for="email">E-mail</label>
+						<input
+							id="email"
+							name="email"
+							type="email"
+							autocomplete="email"
+							value={form?.email ?? ""}
+							required
+							placeholder="Seu e-mail"
+						/>
 
 					<label for="senha">Senha</label>
 					<div class="campo-senha">
@@ -121,15 +122,16 @@
 						placeholder="Seu nome"
 					/>
 
-					<label for="novo-usuario">Usuário</label>
-					<input
-						id="novo-usuario"
-						name="usuario"
-						autocomplete="username"
-						value={form?.usuario ?? ""}
-						required
-						placeholder="Escolha um usuário"
-					/>
+					<label for="novo-email">E-mail</label>
+						<input
+							id="novo-email"
+							name="email"
+							type="email"
+							autocomplete="email"
+							value={form?.email ?? ""}
+							required
+							placeholder="Seu e-mail"
+						/>
 
 					<label for="nova-senha">Senha</label>
 					<div class="campo-senha">

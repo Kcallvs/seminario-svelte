@@ -1,0 +1,26 @@
+{
+  "name": "sistaut",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcrypt-nodejs": "^0.0.3",
+    "body-parser": "^2.4.0",
+    "consign": "^0.2.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "jwt-simple": "^0.6.1",
+    "moment": "^2.31.0",
+    "passport": "^0.7.0",
+    "password": "^0.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
