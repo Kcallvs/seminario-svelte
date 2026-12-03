@@ -1,28 +1,87 @@
+
 import { error, redirect } from "@sveltejs/kit";
-import { tarefas } from "$lib/servidor/dados";
 import { apagarArquivo } from "$lib/servidor/uploads.js";
 
-function buscar(params, cookies) {
-	const usuario = cookies.get("sessao");
-	const tarefa = tarefas.find((t) => t.id === Number(params.id) && t.dono === usuario);
-	if (!tarefa) error(404, "Tarefa não encontrada");
-	return tarefa;
-}
+export async function load({ params, cookies, fetch }) {
+    const token = cookies.get("sessao");
 
-export function load({ params, cookies }) {
-	return { tarefa: buscar(params, cookies) };
+    if (!token) {
+        redirect(303, "/login");
+    }
+
+    const resposta = await fetch(`/api/dados/${params.id}`);
+
+    if (resposta.status === 401) {
+        redirect(303, "/login");
+    }
+
+    if (!resposta.ok) {
+        error(resposta.status, "Tarefa não encontrada.");
+    }
+
+    return {
+        tarefa: await resposta.json()
+    };
 }
 
 export const actions = {
-	deletar: async ({ params, cookies }) => {
-		const tarefa = buscar(params, cookies);
-		await apagarArquivo(tarefa.imagem);
-		tarefas.splice(tarefas.indexOf(tarefa), 1);
-		redirect(303, "/painel");
-	},
+    deletar: async ({ params, cookies, fetch }) => {
+        const token = cookies.get("sessao");
 
-	alternar: async ({ params, cookies }) => {
-		const tarefa = buscar(params, cookies);
-		tarefa.concluida = !tarefa.concluida;
-	}
+        if (!token) {
+            redirect(303, "/login");
+        }
+
+        const resposta = await fetch(`/api/dados/${params.id}`, {
+            method: "GET"
+        });
+
+        if (!resposta.ok) {
+            error(resposta.status, "Tarefa não encontrada.");
+        }
+
+        const tarefa = await resposta.json();
+
+        const exclusao = await fetch(`/api/dados/${params.id}`, {
+            method: "DELETE"
+        });
+
+        if (!exclusao.ok) {
+            error(exclusao.status, "Não foi possível excluir a tarefa.");
+        }
+
+        await apagarArquivo(tarefa.imagem);
+
+        redirect(303, "/painel");
+    },
+
+    alternar: async ({ params, cookies, fetch }) => {
+        const token = cookies.get("sessao");
+
+        if (!token) {
+            redirect(303, "/login");
+        }
+
+        const resposta = await fetch(`/api/dados/${params.id}`);
+
+        if (!resposta.ok) {
+            error(resposta.status, "Tarefa não encontrada.");
+        }
+
+        const tarefa = await resposta.json();
+
+        const atualizacao = await fetch(`/api/dados/${params.id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                concluida: !tarefa.concluida
+            })
+        });
+
+        if (!atualizacao.ok) {
+            error(atualizacao.status, "Não foi possível atualizar a tarefa.");
+        }
+    }
 };

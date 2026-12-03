@@ -1,3 +1,4 @@
+
 module.exports = app => {
 
     // Armazenamento temporário das tarefas
@@ -7,20 +8,63 @@ module.exports = app => {
 
     // CRIAR TAREFA
     const criar = (req, res) => {
-        const { titulo, descricao } = req.body;
+        const {
+            titulo,
+            descricao,
+            prazo,
+            prioridade,
+            concluida,
+            imagem
+        } = req.body;
 
-        if (!titulo) {
+        if (typeof titulo !== "string" || titulo.trim().length < 3) {
             return res.status(400).json({
-                msg_erro: "O título da tarefa é obrigatório."
+                msg_erro: "O título precisa ter pelo menos 3 caracteres."
+            });
+        }
+
+        if (typeof (descricao ?? "") !== "string" ||
+            (descricao ?? "").length > 500) {
+            return res.status(400).json({
+                msg_erro: "Descrição inválida."
+            });
+        }
+
+        if (prazo !== undefined && typeof prazo !== "string") {
+            return res.status(400).json({
+                msg_erro: "Prazo inválido."
+            });
+        }
+
+        if (prioridade !== undefined &&
+            !["baixa", "media", "alta"].includes(prioridade)) {
+            return res.status(400).json({
+                msg_erro: "Prioridade inválida."
+            });
+        }
+
+        if (concluida !== undefined && typeof concluida !== "boolean") {
+            return res.status(400).json({
+                msg_erro: "Conclusão inválida."
+            });
+        }
+
+        if (imagem !== undefined && imagem !== null &&
+            typeof imagem !== "string") {
+            return res.status(400).json({
+                msg_erro: "Imagem inválida."
             });
         }
 
         const novaTarefa = {
             id: String(proximoId++),
             idusuario: req.user.idusuario,
-            titulo,
-            descricao: descricao || "",
-            concluida: false
+            titulo: titulo.trim(),
+            descricao: (descricao ?? "").trim(),
+            prazo: prazo ?? "",
+            prioridade: prioridade ?? "media",
+            concluida: concluida ?? false,
+            imagem: imagem ?? null
         };
 
         tarefas.push(novaTarefa);
@@ -58,11 +102,76 @@ module.exports = app => {
             });
         }
 
-        const { titulo, descricao, concluida } = req.body;
+        const campos = [
+            "titulo",
+            "descricao",
+            "prazo",
+            "prioridade",
+            "concluida",
+            "imagem"
+        ];
 
-        if (titulo !== undefined) tarefa.titulo = titulo;
-        if (descricao !== undefined) tarefa.descricao = descricao;
+        if (Object.keys(req.body).some(campo => !campos.includes(campo))) {
+            return res.status(400).json({
+                msg_erro: "Campo não permitido."
+            });
+        }
+
+        const {
+            titulo,
+            descricao,
+            prazo,
+            prioridade,
+            concluida,
+            imagem
+        } = req.body;
+
+        if (titulo !== undefined &&
+            (typeof titulo !== "string" || titulo.trim().length < 3)) {
+            return res.status(400).json({
+                msg_erro: "Título inválido."
+            });
+        }
+
+        if (descricao !== undefined &&
+            (typeof descricao !== "string" || descricao.length > 500)) {
+            return res.status(400).json({
+                msg_erro: "Descrição inválida."
+            });
+        }
+
+        if (prazo !== undefined && typeof prazo !== "string") {
+            return res.status(400).json({
+                msg_erro: "Prazo inválido."
+            });
+        }
+
+        if (prioridade !== undefined &&
+            !["baixa", "media", "alta"].includes(prioridade)) {
+            return res.status(400).json({
+                msg_erro: "Prioridade inválida."
+            });
+        }
+
+        if (concluida !== undefined && typeof concluida !== "boolean") {
+            return res.status(400).json({
+                msg_erro: "Conclusão inválida."
+            });
+        }
+
+        if (imagem !== undefined && imagem !== null &&
+            typeof imagem !== "string") {
+            return res.status(400).json({
+                msg_erro: "Imagem inválida."
+            });
+        }
+
+        if (titulo !== undefined) tarefa.titulo = titulo.trim();
+        if (descricao !== undefined) tarefa.descricao = descricao.trim();
+        if (prazo !== undefined) tarefa.prazo = prazo;
+        if (prioridade !== undefined) tarefa.prioridade = prioridade;
         if (concluida !== undefined) tarefa.concluida = concluida;
+        if (imagem !== undefined) tarefa.imagem = imagem;
 
         return res.json({
             msg: "Tarefa atualizada com sucesso!",
