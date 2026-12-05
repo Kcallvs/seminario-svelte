@@ -7,7 +7,7 @@ const consign = require("consign");
 const swaggerUi = require("swagger-ui-express");
 const swaggerDocument = require("./docs/swagger");
 
-const serverip = "localhost";
+const serverip = "0.0.0.0";
 const port = 3000;
 
 consign()

@@ -63,7 +63,7 @@
  *           schema:
  *             $ref: '#/components/schemas/Tarefa'
  *     responses:
- *       200:
+ *       201:
  *         description: Tarefa criada
  *       400:
  *         description: Dados inválidos
