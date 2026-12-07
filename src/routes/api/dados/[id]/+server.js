@@ -1,5 +1,6 @@
 
 import { json } from "@sveltejs/kit";
+import { obterToken } from "$lib/servidor/autenticacao.js";
 import { PRIORIDADES, prazoValido } from "$lib/tarefas.js";
 import {
     TIPOS,
@@ -26,8 +27,8 @@ async function listarNoExpress(token) {
     return { tarefas: resultado.res || [] };
 }
 
-export async function GET({ params, cookies }) {
-    const token = cookies.get("sessao");
+export async function GET({ params, request, cookies }) {
+    const token = obterToken(request, cookies);
 
     if (!token) {
         return json({ erro: "Não autenticado." }, { status: 401 });
@@ -56,7 +57,7 @@ export async function GET({ params, cookies }) {
 }
 
 export async function PUT({ params, request, cookies }) {
-    const token = cookies.get("sessao");
+    const token = obterToken(request, cookies);
 
     if (!token) {
         return json({ erro: "Não autenticado." }, { status: 401 });
@@ -258,8 +259,8 @@ export async function PUT({ params, request, cookies }) {
     }
 }
 
-export async function DELETE({ params, cookies }) {
-    const token = cookies.get("sessao");
+export async function DELETE({ params, request, cookies }) {
+    const token = obterToken(request, cookies);
 
     if (!token) {
         return json({ erro: "Não autenticado." }, { status: 401 });

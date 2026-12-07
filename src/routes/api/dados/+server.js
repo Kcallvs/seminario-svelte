@@ -1,5 +1,6 @@
 
 import { json } from "@sveltejs/kit";
+import { obterToken } from "$lib/servidor/autenticacao.js";
 import { PRIORIDADES, prazoValido } from "$lib/tarefas.js";
 import {
     TIPOS,
@@ -10,8 +11,8 @@ import {
 
 const SERVIDOR = "http://localhost:3000";
 
-export async function GET({ cookies }) {
-    const token = cookies.get("sessao");
+export async function GET({ request, cookies }) {
+    const token = obterToken(request, cookies);
 
     if (!token) {
         return json({ erro: "Não autenticado." }, { status: 401 });
@@ -44,7 +45,7 @@ export async function GET({ cookies }) {
 }
 
 export async function POST({ request, cookies }) {
-    const token = cookies.get("sessao");
+    const token = obterToken(request, cookies);
 
     if (!token) {
         return json({ erro: "Não autenticado." }, { status: 401 });
@@ -94,7 +95,8 @@ export async function POST({ request, cookies }) {
             return json({ erro: "Prioridade inválida." }, { status: 400 });
         }
 
-        if (concluidaRaw !== null && concluidaRaw !== "on") {
+        if (concluidaRaw !== null &&
+            !["on", "true", "false", ""].includes(concluidaRaw)) {
             return json({ erro: "Valor de conclusão inválido." }, { status: 400 });
         }
 
@@ -119,7 +121,7 @@ export async function POST({ request, cookies }) {
             descricao,
             prazo,
             prioridade,
-            concluida: concluidaRaw === "on",
+            concluida: concluidaRaw === "on" || concluidaRaw === "true",
             imagem
         };
 

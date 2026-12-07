@@ -4,3 +4,4 @@ build/
 certs/
 .env
 **/.env
+uploads/
