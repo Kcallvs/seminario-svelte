@@ -24,8 +24,8 @@ Os endpoints aceitam autenticação por Bearer Token.
 
     servers: [
         {
-            url: "http://localhost:5173",
-            description: "Servidor local SvelteKit"
+            url: "http://10.41.1.34:5173",
+            description: "Servidor SvelteKit do laboratório"
         }
     ],
 
