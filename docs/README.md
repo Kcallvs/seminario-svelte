@@ -1,30 +1,64 @@
-# Documentação do Projeto – Unidade 2
+# Documentação Técnica — Unidade 2
 
-Esta pasta reúne a documentação técnica do projeto desenvolvido para a Unidade 2.
+## Projeto: Integração SvelteKit + Express/SistAut
 
-## Conteúdo
+Esta pasta reúne a documentação técnica do projeto desenvolvido para a Unidade 2, apresentando a arquitetura da aplicação, os arquivos modificados e os procedimentos utilizados para testar a comunicação entre os serviços.
 
-1. [Arquitetura do projeto](arquitetura.md)
-   - Organização dos servidores SvelteKit e Express.
-   - Comunicação por HTTP e JSON.
-   - Responsabilidades de cada aplicação.
+## Objetivo do projeto
 
-2. [Arquivos modificados](arquivos-modificados.md)
-   - Principais arquivos alterados.
-   - Função de cada arquivo.
-   - Organização do código.
+Desenvolver uma solução em que o framework SvelteKit se comunique com um servidor Express responsável pela autenticação e pelo processamento dos serviços.
 
-3. [Fluxo de testes](fluxo-de-testes.md)
-   - Inicialização dos servidores.
-   - Cadastro e autenticação.
-   - Testes das operações CRUD.
-   - Testes de comunicação entre computadores.
+A comunicação entre as aplicações acontece por meio de requisições HTTP e troca de dados no formato JSON.
 
-## Repositórios
+Além disso, o projeto disponibiliza uma API documentada com Swagger/OpenAPI, permitindo que outros grupos e frameworks conheçam e consumam os serviços.
 
-- [SvelteKit – seminario-svelte](https://github.com/Kcallvs/seminario-svelte)
-- [Express – servidor-express](https://github.com/Kcallvs/servidor-express)
+## Documentos disponíveis
 
-## Objetivo
+### 1. [Arquitetura do projeto](arquitetura.md)
 
-Documentar as modificações realizadas, explicar a arquitetura da solução e demonstrar como outros grupos podem compreender e consumir os serviços disponibilizados.
+Apresenta:
+- Organização dos projetos SvelteKit e Express.
+- Responsabilidades de cada servidor.
+- Comunicação HTTP e JSON.
+- Processo de autenticação JWT.
+- Integração entre as aplicações.
+
+### 2. [Arquivos modificados](arquivos-modificados.md)
+
+Apresenta:
+- Principais arquivos modificados.
+- Função de cada arquivo.
+- Organização das rotas.
+- Configurações de autenticação e documentação.
+
+### 3. [Fluxo de testes](fluxo-de-testes.md)
+
+Apresenta:
+- Como iniciar os servidores.
+- Como testar cadastro e login.
+- Como testar as operações CRUD.
+- Como utilizar o Swagger.
+- Como realizar testes a partir de outro computador.
+
+## Repositórios GitHub
+
+- [seminario-svelte](https://github.com/Kcallvs/seminario-svelte)
+- [servidor-express](https://github.com/Kcallvs/servidor-express)
+
+## Tecnologias utilizadas
+
+- SvelteKit
+- Svelte
+- Node.js
+- Express
+- JavaScript
+- HTTP
+- JSON
+- JWT (JSON Web Token)
+- Passport
+- Swagger/OpenAPI
+- Git e GitHub
+
+## Considerações
+
+Os projetos SvelteKit e Express são independentes e executados em servidores separados. A integração acontece por meio de requisições HTTP, permitindo que diferentes aplicações consumam os serviços disponibilizados.
